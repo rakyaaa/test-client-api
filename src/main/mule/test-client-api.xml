@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:tls="http://www.mulesoft.org/schema/mule/tls" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/tls http://www.mulesoft.org/schema/mule/tls/current/mule-tls.xsd">
+	<import doc:name="Import" doc:id="f6a8b393-bac7-45a9-b4c3-ab1a04c6070c" file="commom-global-config.xml" />
+	<http:request-config name="HTTP_Request_configuration" doc:name="HTTP Request configuration" doc:id="7cb17f3e-1928-488c-bb58-f56d3b12ac92" >
+		<http:request-connection protocol="HTTPS" host="localhost" port="8099" tlsContext="TLS_Context_common"/>
+	</http:request-config>
+	<tls:context name="TLS_Context_common" doc:name="TLS Context" doc:id="b596dc0a-94f4-43de-9c9a-92c784ee6d10" >
+		<tls:trust-store path="certs/${env}-truststore.jks" password="rakesh" type="jks" />
+		<tls:key-store type="jks" path="certs/${env}-keystore.jks" alias="localhost" keyPassword="rakesh" password="rakesh" />
+	</tls:context>
+	<global-property doc:name="Global Property" doc:id="81af7dfc-a2aa-4d07-95a1-e8a295510193" name="env" value="dev" />
+	<flow name="test-client-apiFlow" doc:id="9f636a37-8708-419e-94fb-3192a97e35d0" >
+		<http:listener doc:name="Listener" doc:id="25c3096b-e2a3-4110-a047-c948f5379c69" path="/client" config-ref="HTTP_Listener_config_common"/>
+		<logger level="INFO" doc:name="Start Logger" doc:id="bd715a24-3aba-4907-ab21-1868ddf8ac2f" message="Start Clinet Logger"/>
+		<http:request method="GET" doc:name="Request" doc:id="77a922b7-a95e-4897-9954-5291abcfe6f7" config-ref="HTTP_Request_configuration" path="/server"/>
+		<logger level="INFO" doc:name="End Logger" doc:id="e3927a92-9b15-41ef-a733-d13d31393ad7" message="End Client Logger"/>
+	</flow>
+</mule>
